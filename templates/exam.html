@@ -1,0 +1,655 @@
+{% extends "base.html" %}
+
+{% block title %}考试模式 - {{ question_set.title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .exam-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .exam-header {
+        background: white;
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 70px;
+        z-index: 100;
+        box-shadow: var(--shadow);
+    }
+    .exam-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    .exam-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--gray-700);
+    }
+    .exam-progress {
+        font-size: 14px;
+        color: var(--gray-500);
+    }
+    .exam-progress span {
+        color: var(--primary);
+        font-weight: 600;
+    }
+    .exam-actions {
+        display: flex;
+        gap: 10px;
+    }
+    /* 题目卡片 */
+    .exam-question {
+        background: white;
+        border-radius: var(--radius);
+        padding: 25px;
+        margin-bottom: 15px;
+        transition: all 0.2s;
+    }
+    .exam-question:hover {
+        box-shadow: var(--shadow);
+    }
+    .exam-question.active {
+        border-left: 4px solid var(--primary);
+    }
+    .exam-question.answered {
+        border-left: 4px solid var(--success);
+    }
+    .question-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+    .question-number {
+        width: 32px;
+        height: 32px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .exam-question.answered .question-number {
+        background: var(--success);
+    }
+    .question-type {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 4px;
+        background: rgba(102, 126, 234, 0.1);
+        color: var(--primary);
+    }
+    .question-text {
+        font-size: 15px;
+        color: var(--gray-700);
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+    /* 选项 */
+    .options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .option-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 15px;
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .option-item:hover {
+        border-color: var(--primary);
+        background: rgba(102, 126, 234, 0.05);
+    }
+    .option-item.selected {
+        border-color: var(--primary);
+        background: rgba(102, 126, 234, 0.1);
+    }
+    .option-letter {
+        width: 28px;
+        height: 28px;
+        border: 2px solid var(--gray-300);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--gray-600);
+        flex-shrink: 0;
+    }
+    .option-item.selected .option-letter {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: white;
+    }
+    .option-text {
+        flex: 1;
+        font-size: 14px;
+        color: var(--gray-700);
+    }
+    /* 填空/简答 */
+    .answer-input {
+        margin-top: 10px;
+    }
+    .answer-input input,
+    .answer-input textarea {
+        width: 100%;
+        padding: 10px 15px;
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    .answer-input input:focus,
+    .answer-input textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+    /* 判断题 */
+    .judge-options {
+        display: flex;
+        gap: 15px;
+    }
+    .judge-option {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 15px;
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 500;
+    }
+    .judge-option:hover {
+        border-color: var(--primary);
+    }
+    .judge-option.selected {
+        border-color: var(--primary);
+        background: rgba(102, 126, 234, 0.1);
+    }
+    /* 交卷确认弹窗 */
+    .submit-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+    }
+    .submit-modal.show {
+        display: flex;
+    }
+    .submit-modal-content {
+        background: white;
+        border-radius: var(--radius);
+        padding: 30px;
+        width: 400px;
+        max-width: 90%;
+        text-align: center;
+    }
+    .submit-modal-content h3 {
+        margin: 0 0 20px 0;
+        color: var(--gray-700);
+    }
+    .submit-modal-content p {
+        color: var(--gray-500);
+        margin-bottom: 20px;
+    }
+    .submit-modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    /* 结果页面 */
+    .result-container {
+        display: none;
+    }
+    .result-container.show {
+        display: block;
+    }
+    .result-header {
+        background: white;
+        border-radius: var(--radius);
+        padding: 30px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .result-header h2 {
+        margin: 0 0 20px 0;
+        color: var(--gray-700);
+    }
+    .result-stats {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 20px;
+    }
+    .result-stat {
+        text-align: center;
+    }
+    .result-stat .stat-value {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--primary);
+    }
+    .result-stat .stat-label {
+        font-size: 14px;
+        color: var(--gray-500);
+    }
+    .result-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    /* 结果题目 */
+    .result-question {
+        background: white;
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 15px;
+    }
+    .result-question.correct {
+        border-left: 4px solid var(--success);
+    }
+    .result-question.incorrect {
+        border-left: 4px solid var(--danger);
+    }
+    .result-question .q-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .result-question .q-status {
+        font-size: 14px;
+        font-weight: 600;
+    }
+    .result-question .q-status.correct {
+        color: var(--success);
+    }
+    .result-question .q-status.incorrect {
+        color: var(--danger);
+    }
+    .result-question .q-answer {
+        margin-top: 10px;
+        padding: 10px;
+        background: var(--gray-100);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+    }
+    .result-question .q-answer .label {
+        font-weight: 600;
+        color: var(--gray-700);
+    }
+    .result-question .q-explanation {
+        margin-top: 10px;
+        padding: 10px;
+        background: rgba(102, 126, 234, 0.05);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        color: var(--gray-600);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- 答题界面 -->
+<div class="exam-container" id="examContainer">
+    <div class="exam-header">
+        <div class="exam-info">
+            <div class="exam-title">{{ question_set.title }}</div>
+            <div class="exam-progress">
+                已答 <span id="answeredCount">0</span> / {{ questions|length }} 题
+            </div>
+        </div>
+        <div class="exam-actions">
+            <button class="btn btn-primary" onclick="showSubmitModal()">
+                <i class="fas fa-paper-plane"></i> 交卷
+            </button>
+            <a href="{{ url_for('question_set_detail', set_id=question_set.id) }}" class="btn btn-outline">
+                <i class="fas fa-times"></i> 退出
+            </a>
+        </div>
+    </div>
+
+    <div id="questionsList">
+        {% for q in questions %}
+        <div class="exam-question" id="question-{{ q.id }}" data-qid="{{ q.id }}" data-type="{{ q.question_type }}">
+            <div class="question-header">
+                <div class="question-number">{{ loop.index }}</div>
+                <span class="question-type">
+                    {% if q.question_type == 'choice' %}
+                        选择题
+                    {% elif q.question_type == 'fill' %}
+                        填空题
+                    {% elif q.question_type == 'judge' %}
+                        判断题
+                    {% elif q.question_type == 'short_answer' %}
+                        简答题
+                    {% endif %}
+                </span>
+            </div>
+            <div class="question-text">{{ q.question_text }}</div>
+
+            {% if q.question_type == 'choice' %}
+            <div class="options-list">
+                {% for opt in q.options %}
+                <div class="option-item" data-value="{{ ['A', 'B', 'C', 'D'][loop.index0] }}" onclick="selectOption(this, {{ q.id }})">
+                    <div class="option-letter">{{ ['A', 'B', 'C', 'D'][loop.index0] }}</div>
+                    <div class="option-text">{{ opt }}</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% elif q.question_type == 'judge' %}
+            <div class="judge-options">
+                <div class="judge-option" data-value="正确" onclick="selectJudge(this, {{ q.id }})">
+                    <i class="fas fa-check"></i> 正确
+                </div>
+                <div class="judge-option" data-value="错误" onclick="selectJudge(this, {{ q.id }})">
+                    <i class="fas fa-times"></i> 错误
+                </div>
+            </div>
+
+            {% elif q.question_type == 'fill' %}
+            <div class="answer-input">
+                <input type="text" placeholder="请输入答案" oninput="saveFillAnswer(this, {{ q.id }})">
+            </div>
+
+            {% elif q.question_type == 'short_answer' %}
+            <div class="answer-input">
+                <textarea placeholder="请输入答案" rows="3" oninput="saveFillAnswer(this, {{ q.id }})"></textarea>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- 交卷确认弹窗 -->
+<div class="submit-modal" id="submitModal">
+    <div class="submit-modal-content">
+        <h3><i class="fas fa-paper-plane"></i> 确认交卷</h3>
+        <p id="submitMessage">您还有 <span id="unansweredCount">0</span> 题未作答</p>
+        <p>确定要交卷吗？</p>
+        <div class="submit-modal-actions">
+            <button class="btn btn-outline" onclick="hideSubmitModal()">继续答题</button>
+            <button class="btn btn-primary" onclick="submitExam()">确认交卷</button>
+        </div>
+    </div>
+</div>
+
+<!-- 结果界面 -->
+<div class="result-container" id="resultContainer">
+    <div class="exam-container">
+        <div class="result-header">
+            <h2><i class="fas fa-trophy"></i> 考试完成</h2>
+            <div class="result-stats">
+                <div class="result-stat">
+                    <div class="stat-value" id="resultTotal">0</div>
+                    <div class="stat-label">总题数</div>
+                </div>
+                <div class="result-stat">
+                    <div class="stat-value" id="resultCorrect">0</div>
+                    <div class="stat-label">答对</div>
+                </div>
+                <div class="result-stat">
+                    <div class="stat-value" id="resultWrong">0</div>
+                    <div class="stat-label">答错</div>
+                </div>
+                <div class="result-stat">
+                    <div class="stat-value" id="resultAccuracy">0%</div>
+                    <div class="stat-label">正确率</div>
+                </div>
+            </div>
+            <div class="result-actions">
+                <a href="{{ url_for('practice', set_id=question_set.id) }}" class="btn btn-outline">
+                    <i class="fas fa-redo"></i> 重新刷题
+                </a>
+                <a href="{{ url_for('question_set_detail', set_id=question_set.id) }}" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i> 返回题库
+                </a>
+            </div>
+        </div>
+
+        <div id="resultQuestions"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const setId = {{ question_set.id }};
+const totalQuestions = {{ questions|length }};
+const answers = {};  // {questionId: answer}
+let isSubmitting = false;
+
+// 选择选项（选择题）
+function selectOption(element, questionId) {
+    // 清除同题目其他选项的选中状态
+    const question = element.closest('.exam-question');
+    question.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('selected');
+    });
+
+    // 选中当前选项
+    element.classList.add('selected');
+    answers[questionId] = element.dataset.value;
+
+    // 标记题目已答
+    question.classList.add('answered');
+
+    // 更新已答数量
+    updateAnsweredCount();
+
+    // 自动跳转到下一题
+    setTimeout(() => {
+        const nextQuestion = question.nextElementSibling;
+        if (nextQuestion) {
+            nextQuestion.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }, 300);
+}
+
+// 选择判断题
+function selectJudge(element, questionId) {
+    const question = element.closest('.exam-question');
+    question.querySelectorAll('.judge-option').forEach(item => {
+        item.classList.remove('selected');
+    });
+
+    element.classList.add('selected');
+    answers[questionId] = element.dataset.value;
+
+    question.classList.add('answered');
+    updateAnsweredCount();
+
+    // 自动跳转到下一题
+    setTimeout(() => {
+        const nextQuestion = question.nextElementSibling;
+        if (nextQuestion) {
+            nextQuestion.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }, 300);
+}
+
+// 保存填空/简答
+function saveFillAnswer(element, questionId) {
+    const value = element.value.trim();
+    if (value) {
+        answers[questionId] = value;
+        element.closest('.exam-question').classList.add('answered');
+    } else {
+        delete answers[questionId];
+        element.closest('.exam-question').classList.remove('answered');
+    }
+    updateAnsweredCount();
+}
+
+// 更新已答数量
+function updateAnsweredCount() {
+    document.getElementById('answeredCount').textContent = Object.keys(answers).length;
+}
+
+// 显示交卷弹窗
+function showSubmitModal() {
+    const unanswered = totalQuestions - Object.keys(answers).length;
+    document.getElementById('unansweredCount').textContent = unanswered;
+    document.getElementById('submitModal').classList.add('show');
+}
+
+function hideSubmitModal() {
+    document.getElementById('submitModal').classList.remove('show');
+}
+
+// 交卷
+async function submitExam() {
+    if (isSubmitting) return;
+    isSubmitting = true;
+
+    hideSubmitModal();
+
+    try {
+        const response = await fetch(`/exam/${setId}/submit`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ answers: answers })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            showResults(data.results, data.stats);
+        } else {
+            alert('提交失败: ' + (data.error || '未知错误'));
+        }
+    } catch (error) {
+        alert('提交失败: ' + error.message);
+    } finally {
+        isSubmitting = false;
+    }
+}
+
+// 显示结果
+function showResults(results, stats) {
+    // 隐藏答题界面
+    document.getElementById('examContainer').style.display = 'none';
+
+    // 显示结果界面
+    const resultContainer = document.getElementById('resultContainer');
+    resultContainer.classList.add('show');
+
+    // 更新统计
+    document.getElementById('resultTotal').textContent = stats.total;
+    document.getElementById('resultCorrect').textContent = stats.correct;
+    document.getElementById('resultWrong').textContent = stats.wrong;
+    document.getElementById('resultAccuracy').textContent = stats.accuracy + '%';
+
+    // 渲染结果题目
+    const typeNames = {
+        'choice': '选择题',
+        'fill': '填空题',
+        'judge': '判断题',
+        'short_answer': '简答题'
+    };
+
+    let html = '';
+    results.forEach((q, index) => {
+        const isCorrect = q.is_correct;
+        html += `
+            <div class="result-question ${isCorrect ? 'correct' : 'incorrect'}">
+                <div class="q-header">
+                    <span class="question-number">${index + 1}</span>
+                    <span class="question-type">${typeNames[q.question_type] || q.question_type}</span>
+                    <span class="q-status ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ 答对' : '✗ 答错'}
+                    </span>
+                </div>
+                <div class="question-text">${q.question_text}</div>
+        `;
+
+        // 显示选项
+        if (q.options && ['choice', 'judge'].includes(q.question_type)) {
+            html += '<div class="options-list">';
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, i) => {
+                const letter = letters[i];
+                const isUserAnswer = q.user_answer === letter;
+                const isCorrectAnswer = q.correct_answer === letter;
+                let style = '';
+                if (isCorrectAnswer) {
+                    style = 'border-color: var(--success); background: rgba(76, 175, 80, 0.1);';
+                } else if (isUserAnswer && !isCorrect) {
+                    style = 'border-color: var(--danger); background: rgba(244, 67, 54, 0.1);';
+                }
+                html += `
+                    <div class="option-item" style="${style}">
+                        <div class="option-letter">${letter}</div>
+                        <div class="option-text">${opt}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+        }
+
+        // 显示答案
+        html += `
+            <div class="q-answer">
+                <span class="label">正确答案：</span>${q.correct_answer}
+            </div>
+        `;
+
+        if (q.user_answer) {
+            html += `
+                <div class="q-answer">
+                    <span class="label">你的答案：</span>${q.user_answer}
+                </div>
+            `;
+        }
+
+        // 显示解析
+        if (q.explanation) {
+            html += `
+                <div class="q-explanation">
+                    <i class="fas fa-lightbulb"></i> ${q.explanation}
+                </div>
+            `;
+        }
+
+        html += '</div>';
+    });
+
+    document.getElementById('resultQuestions').innerHTML = html;
+}
+
+// 点击弹窗外部关闭
+document.getElementById('submitModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        hideSubmitModal();
+    }
+});
+</script>
+{% endblock %}

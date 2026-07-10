@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+{% block title %}{{ question_set.title }} - 智能题库{% endblock %}
+
+{% block extra_css %}
+<style>
+    .title-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .title-container h1 {
+        margin: 0;
+    }
+    .btn-rename {
+        background: none;
+        border: none;
+        color: var(--gray-400);
+        cursor: pointer;
+        font-size: 16px;
+        padding: 5px;
+        transition: color 0.2s;
+    }
+    .btn-rename:hover {
+        color: var(--primary);
+    }
+    /* 重命名弹窗 */
+    .rename-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+    }
+    .rename-modal.show {
+        display: flex;
+    }
+    .rename-modal-content {
+        background: white;
+        border-radius: var(--radius);
+        padding: 25px;
+        width: 400px;
+        max-width: 90%;
+    }
+    .rename-modal-content h3 {
+        margin: 0 0 20px 0;
+        color: var(--gray-700);
+    }
+    .rename-modal-content input {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    .rename-modal-content input:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+    .rename-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="header-left">
+        <a href="{{ url_for('index') }}" class="btn-back">
+            <i class="fas fa-arrow-left"></i> 返回
+        </a>
+        <div>
+            <div class="title-container">
+                <h1><i class="fas fa-book"></i> <span id="setTitle">{{ question_set.title }}</span></h1>
+                <button class="btn-rename" onclick="showRenameModal()" title="重命名">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </div>
+            <p>{{ question_set.description or '暂无描述' }}</p>
+        </div>
+    </div>
+    <div class="header-actions">
+        <a href="{{ url_for('practice', set_id=question_set.id) }}" class="btn btn-primary">
+            <i class="fas fa-play"></i> 开始刷题
+        </a>
+        <a href="{{ url_for('practice', set_id=question_set.id, mode='quick') }}" class="btn btn-outline">
+            <i class="fas fa-bolt"></i> 速刷模式
+        </a>
+        <a href="{{ url_for('exam', set_id=question_set.id) }}" class="btn btn-outline">
+            <i class="fas fa-file-alt"></i> 试卷模式
+        </a>
+        <a href="{{ url_for('practice', set_id=question_set.id, mode='random') }}" class="btn btn-outline">
+            <i class="fas fa-random"></i> 随机刷题
+        </a>
+        <a href="{{ url_for('practice', set_id=question_set.id, mode='wrong') }}" class="btn btn-warning">
+            <i class="fas fa-redo"></i> 错题重做
+        </a>
+        <button class="btn btn-outline" onclick="resetProgress()" title="重置学习进度">
+            <i class="fas fa-undo"></i> 重置
+        </button>
+        <div class="dropdown">
+            <button class="btn btn-outline dropdown-toggle">
+                <i class="fas fa-download"></i> 导出
+            </button>
+            <div class="dropdown-menu">
+                <a href="{{ url_for('export_question_set', set_id=question_set.id, format='markdown') }}" class="dropdown-item">
+                    <i class="fas fa-file-alt"></i> Markdown
+                </a>
+                <a href="{{ url_for('export_question_set', set_id=question_set.id, format='word') }}" class="dropdown-item">
+                    <i class="fas fa-file-word"></i> Word
+                </a>
+                <a href="{{ url_for('export_question_set', set_id=question_set.id, format='pdf') }}" class="dropdown-item">
+                    <i class="fas fa-file-pdf"></i> PDF
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 重命名弹窗 -->
+<div class="rename-modal" id="renameModal">
+    <div class="rename-modal-content">
+        <h3>重命名题库</h3>
+        <input type="text" id="newTitle" value="{{ question_set.title }}" placeholder="请输入新名称">
+        <div class="rename-modal-actions">
+            <button class="btn btn-outline" onclick="hideRenameModal()">取消</button>
+            <button class="btn btn-primary" onclick="renameSet()">确定</button>
+        </div>
+    </div>
+</div>
+
+<!-- 统计信息 -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <i class="fas fa-question-circle"></i>
+        <span>总题数: {{ question_set.question_count }}</span>
+    </div>
+    <div class="stat-item">
+        <i class="fas fa-check-circle"></i>
+        <span>已做: {{ stats.total_studied }}</span>
+    </div>
+    <div class="stat-item">
+        <i class="fas fa-bullseye"></i>
+        <span>正确率: {{ stats.accuracy }}%</span>
+    </div>
+    <div class="stat-item">
+        <i class="fas fa-file"></i>
+        <span>来源: {{ question_set.filename or '手动创建' }}</span>
+    </div>
+</div>
+
+<!-- 题目列表 -->
+<section class="section">
+    <div class="section-header">
+        <h2><i class="fas fa-list"></i> 题目列表</h2>
+    </div>
+
+    {% if questions %}
+    <div class="questions-list">
+        {% for q in questions %}
+        <div class="question-item" id="question-{{ q.id }}">
+            <div class="question-header">
+                <span class="question-number">{{ loop.index }}</span>
+                <span class="question-type badge-{{ q.question_type }}">
+                    {% if q.question_type == 'choice' %}
+                        <i class="fas fa-list-ul"></i> 选择题
+                    {% elif q.question_type == 'fill' %}
+                        <i class="fas fa-edit"></i> 填空题
+                    {% elif q.question_type == 'judge' %}
+                        <i class="fas fa-balance-scale"></i> 判断题
+                    {% elif q.question_type == 'short_answer' %}
+                        <i class="fas fa-align-left"></i> 简答题
+                    {% endif %}
+                </span>
+                <span class="difficulty-stars">
+                    {% for i in range(5) %}
+                        {% if i < q.difficulty %}
+                            <i class="fas fa-star"></i>
+                        {% else %}
+                            <i class="far fa-star"></i>
+                        {% endif %}
+                    {% endfor %}
+                </span>
+            </div>
+
+            <div class="question-text">
+                {{ q.question_text }}
+            </div>
+
+            {% if q.options %}
+            <div class="question-options">
+                {% for opt in q.options %}
+                <div class="option {% if q.question_type == 'choice' and loop.index0|string == q.correct_answer %}correct{% endif %}">
+                    <span class="option-letter">{{ ['A', 'B', 'C', 'D'][loop.index0] }}</span>
+                    <span>{{ opt }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="question-answer" id="answer-{{ q.id }}" style="display: none;">
+                <div class="answer-label">
+                    <i class="fas fa-check-circle"></i> 正确答案
+                </div>
+                <div class="answer-content">
+                    {% if q.question_type == 'choice' %}
+                        {{ q.correct_answer }}. {{ q.options[loop.index0] if q.options and q.correct_answer|length == 1 else q.correct_answer }}
+                    {% else %}
+                        {{ q.correct_answer }}
+                    {% endif %}
+                </div>
+                {% if q.explanation %}
+                <div class="answer-explanation">
+                    <i class="fas fa-lightbulb"></i> {{ q.explanation }}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="question-actions">
+                <button class="btn btn-sm btn-outline" onclick="toggleAnswer({{ q.id }})">
+                    <i class="fas fa-eye"></i> 查看答案
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <h3>暂无题目</h3>
+        <p>该题库还没有题目</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleAnswer(questionId) {
+    const answerDiv = document.getElementById('answer-' + questionId);
+    if (answerDiv.style.display === 'none') {
+        answerDiv.style.display = 'block';
+    } else {
+        answerDiv.style.display = 'none';
+    }
+}
+
+// 重命名功能
+function showRenameModal() {
+    document.getElementById('renameModal').classList.add('show');
+    document.getElementById('newTitle').focus();
+    document.getElementById('newTitle').select();
+}
+
+function hideRenameModal() {
+    document.getElementById('renameModal').classList.remove('show');
+}
+
+async function renameSet() {
+    const newTitle = document.getElementById('newTitle').value.trim();
+    if (!newTitle) {
+        alert('请输入名称');
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/rename_set/{{ question_set.id }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title: newTitle })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+            document.getElementById('setTitle').textContent = newTitle;
+            hideRenameModal();
+        } else {
+            alert(data.error || '重命名失败');
+        }
+    } catch (error) {
+        alert('重命名失败: ' + error.message);
+    }
+}
+
+// 点击弹窗外部关闭
+document.getElementById('renameModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        hideRenameModal();
+    }
+});
+
+// Enter键确认
+document.getElementById('newTitle').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        renameSet();
+    }
+});
+
+// 重置进度
+async function resetProgress() {
+    if (!confirm('确定要重置该题库的学习进度吗？所有答题记录将被清除。')) {
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/question_set/{{ question_set.id }}/reset', {
+            method: 'POST'
+        });
+        const data = await response.json();
+
+        if (data.success) {
+            // 清除localStorage
+            localStorage.removeItem('practice_progress_{{ question_set.id }}');
+            alert('进度已重置');
+            location.reload();
+        } else {
+            alert('重置失败: ' + (data.error || '未知错误'));
+        }
+    } catch (error) {
+        alert('重置失败: ' + error.message);
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 智能题库{% endblock %}
+
+{% block extra_css %}
+<style>
+    .title-container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .title-container h3 {
+        margin: 0;
+        flex: 1;
+    }
+    .btn-rename {
+        background: none;
+        border: none;
+        color: var(--gray-400);
+        cursor: pointer;
+        font-size: 14px;
+        padding: 4px;
+        transition: color 0.2s;
+        opacity: 0;
+    }
+    .question-set-card:hover .btn-rename {
+        opacity: 1;
+    }
+    .btn-rename:hover {
+        color: var(--primary);
+    }
+    /* 重命名弹窗 */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+    }
+    .modal-overlay.show {
+        display: flex;
+    }
+    .modal-content {
+        background: white;
+        border-radius: var(--radius);
+        padding: 25px;
+        width: 400px;
+        max-width: 90%;
+    }
+    .modal-content h3 {
+        margin: 0 0 20px 0;
+        color: var(--gray-700);
+    }
+    .modal-content input {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        margin-bottom: 20px;
+        box-sizing: border-box;
+    }
+    .modal-content input:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+    /* 删除动画 */
+    .question-set-card.removing {
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.3s ease;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- 欢迎区域 -->
+<section class="hero">
+    <div class="hero-content">
+        <h1><i class="fas fa-graduation-cap"></i> 智能题库生成软件</h1>
+        <p>导入文档，AI自动生成题目，智能复习，高效学习</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('upload') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i> 创建新题库
+            </a>
+            {% if review_stats.due_count > 0 %}
+            <a href="{{ url_for('review') }}" class="btn btn-warning btn-lg">
+                <i class="fas fa-brain"></i> 复习 ({{ review_stats.due_count }}题待复习)
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- 统计卡片 -->
+<section class="stats-overview">
+    <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <i class="fas fa-layer-group"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ question_sets|length }}</h3>
+            <p>题库数量</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <i class="fas fa-question-circle"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ overall_stats.total_studied }}</h3>
+            <p>已做题目</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ overall_stats.accuracy }}%</h3>
+            <p>正确率</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+            <i class="fas fa-fire"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ review_stats.streak }}天</h3>
+            <p>连续学习</p>
+        </div>
+    </div>
+</section>
+
+<!-- 题库列表 -->
+<section class="section">
+    <div class="section-header">
+        <h2><i class="fas fa-folder-open"></i> 我的题库</h2>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> 新建题库
+        </a>
+    </div>
+
+    {% if question_sets %}
+    <div class="question-sets-grid" id="questionSetsGrid">
+        {% for qs in question_sets %}
+        <div class="question-set-card" id="card-{{ qs.id }}">
+            <div class="card-header">
+                <div class="title-container">
+                    <h3>{{ qs.title }}</h3>
+                    <button class="btn-rename" onclick="showRenameModal({{ qs.id }}, '{{ qs.title }}')" title="重命名">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                <button class="btn-icon btn-delete" onclick="deleteQuestionSet({{ qs.id }})" title="删除">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="card-body">
+                <p class="card-desc">{{ qs.description or '暂无描述' }}</p>
+                <div class="card-meta">
+                    <span><i class="fas fa-file"></i> {{ qs.filename or '手动创建' }}</span>
+                    <span><i class="fas fa-list-ol"></i> {{ qs.question_count }}题</span>
+                </div>
+                <div class="card-meta">
+                    <span><i class="fas fa-clock"></i> {{ qs.created_time|time_ago }}</span>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a href="{{ url_for('question_set_detail', set_id=qs.id) }}" class="btn btn-sm btn-outline">
+                    <i class="fas fa-eye"></i> 查看
+                </a>
+                <a href="{{ url_for('practice', set_id=qs.id) }}" class="btn btn-sm btn-primary">
+                    <i class="fas fa-play"></i> 开始刷题
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-book-open"></i>
+        <h3>还没有题库</h3>
+        <p>上传文档或手动创建您的第一个题库</p>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary">
+            <i class="fas fa-upload"></i> 上传文档生成题库
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+<!-- 快速入口 -->
+{% if question_sets %}
+<section class="section">
+    <div class="section-header">
+        <h2><i class="fas fa-bolt"></i> 快速开始</h2>
+    </div>
+    <div class="quick-actions">
+        <a href="{{ url_for('practice', set_id=question_sets[0].id) }}" class="quick-action-card">
+            <i class="fas fa-random"></i>
+            <span>随机刷题</span>
+        </a>
+        <a href="{{ url_for('practice', set_id=question_sets[0].id, mode='wrong') }}" class="quick-action-card">
+            <i class="fas fa-redo"></i>
+            <span>错题重做</span>
+        </a>
+        <a href="{{ url_for('review') }}" class="quick-action-card">
+            <i class="fas fa-brain"></i>
+            <span>间隔复习</span>
+        </a>
+        <a href="{{ url_for('stats') }}" class="quick-action-card">
+            <i class="fas fa-chart-line"></i>
+            <span>学习统计</span>
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<!-- 重命名弹窗 -->
+<div class="modal-overlay" id="renameModal">
+    <div class="modal-content">
+        <h3>重命名题库</h3>
+        <input type="text" id="newTitle" placeholder="请输入新名称">
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="hideRenameModal()">取消</button>
+            <button class="btn btn-primary" onclick="renameSet()">确定</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentSetId = null;
+
+// 删除题库（无刷新）
+async function deleteQuestionSet(setId) {
+    const card = document.getElementById(`card-${setId}`);
+    const title = card.querySelector('h3').textContent;
+
+    if (!confirm(`确定要删除题库"${title}"吗？此操作不可撤销。`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/delete_set/${setId}`, { method: 'DELETE' });
+        const data = await response.json();
+
+        if (data.success) {
+            // 添加删除动画
+            card.classList.add('removing');
+            setTimeout(() => {
+                card.remove();
+                // 检查是否还有题库卡片
+                const grid = document.getElementById('questionSetsGrid');
+                if (grid && grid.children.length === 0) {
+                    location.reload();
+                }
+            }, 300);
+        } else {
+            alert('删除失败: ' + (data.error || '未知错误'));
+        }
+    } catch (err) {
+        alert('删除失败: ' + err.message);
+    }
+}
+
+// 重命名功能
+function showRenameModal(setId, currentTitle) {
+    currentSetId = setId;
+    document.getElementById('newTitle').value = currentTitle;
+    document.getElementById('renameModal').classList.add('show');
+    document.getElementById('newTitle').focus();
+    document.getElementById('newTitle').select();
+}
+
+function hideRenameModal() {
+    document.getElementById('renameModal').classList.remove('show');
+    currentSetId = null;
+}
+
+async function renameSet() {
+    const newTitle = document.getElementById('newTitle').value.trim();
+    if (!newTitle) {
+        alert('请输入名称');
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/rename_set/${currentSetId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title: newTitle })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+            // 更新页面上的标题
+            const card = document.getElementById(`card-${currentSetId}`);
+            card.querySelector('h3').textContent = newTitle;
+            hideRenameModal();
+        } else {
+            alert(data.error || '重命名失败');
+        }
+    } catch (error) {
+        alert('重命名失败: ' + error.message);
+    }
+}
+
+// 点击弹窗外部关闭
+document.getElementById('renameModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        hideRenameModal();
+    }
+});
+
+// Enter键确认
+document.getElementById('newTitle').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        renameSet();
+    }
+});
+</script>
+{% endblock %}

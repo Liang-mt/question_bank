@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}学习统计 - 智能题库{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1><i class="fas fa-chart-bar"></i> 学习统计</h1>
+    <p>查看你的学习进度和成绩</p>
+</section>
+
+<!-- 总体统计 -->
+<section class="stats-section">
+    <h2><i class="fas fa-trophy"></i> 总体统计</h2>
+    <div class="stats-grid">
+        <div class="stat-card large">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <i class="fas fa-question-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ overall_stats.total_studied }}</h3>
+                <p>总做题次数</p>
+            </div>
+        </div>
+        <div class="stat-card large">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ overall_stats.correct_count }}</h3>
+                <p>答对次数</p>
+            </div>
+        </div>
+        <div class="stat-card large">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <i class="fas fa-bullseye"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ overall_stats.accuracy }}%</h3>
+                <p>总正确率</p>
+            </div>
+        </div>
+        <div class="stat-card large">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ overall_stats.unique_questions }}</h3>
+                <p>已做题目数</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 复习统计 -->
+<section class="stats-section">
+    <h2><i class="fas fa-brain"></i> 复习统计</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ review_stats.due_count }}</h3>
+                <p>待复习题目</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                <i class="fas fa-calendar-week"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ review_stats.week_studied }}</h3>
+                <p>本周学习</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                <i class="fas fa-fire"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ review_stats.streak }}天</h3>
+                <p>连续学习</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 各题库统计 -->
+{% if set_stats %}
+<section class="stats-section">
+    <h2><i class="fas fa-folder"></i> 各题库统计</h2>
+    <div class="stats-table-container">
+        <table class="stats-table">
+            <thead>
+                <tr>
+                    <th>题库名称</th>
+                    <th>做题次数</th>
+                    <th>答对次数</th>
+                    <th>正确率</th>
+                    <th>已做题目</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in set_stats %}
+                <tr>
+                    <td>
+                        <strong>{{ stat.set_name }}</strong>
+                    </td>
+                    <td>{{ stat.total_studied }}</td>
+                    <td>{{ stat.correct_count }}</td>
+                    <td>
+                        <div class="accuracy-bar">
+                            <div class="accuracy-fill" style="width: {{ stat.accuracy }}%"></div>
+                            <span>{{ stat.accuracy }}%</span>
+                        </div>
+                    </td>
+                    <td>{{ stat.unique_questions }}</td>
+                    <td>
+                        <a href="{{ url_for('question_set_detail', set_id=stat.set_id) }}" class="btn btn-sm btn-outline">
+                            <i class="fas fa-eye"></i> 查看
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+
+<!-- 学习建议 -->
+<section class="stats-section">
+    <h2><i class="fas fa-lightbulb"></i> 学习建议</h2>
+    <div class="tips-grid">
+        {% if review_stats.due_count > 0 %}
+        <div class="tip-card">
+            <div class="tip-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <h3>有待复习题目</h3>
+            <p>你有 {{ review_stats.due_count }} 道题需要复习，建议现在开始复习以巩固记忆。</p>
+            <a href="{{ url_for('review') }}" class="btn btn-sm btn-primary">
+                <i class="fas fa-brain"></i> 开始复习
+            </a>
+        </div>
+        {% endif %}
+
+        {% if overall_stats.accuracy < 60 and overall_stats.total_studied > 10 %}
+        <div class="tip-card">
+            <div class="tip-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>正确率较低</h3>
+            <p>你的正确率为 {{ overall_stats.accuracy }}%，建议降低难度或重新学习相关内容。</p>
+        </div>
+        {% elif overall_stats.accuracy >= 80 and overall_stats.total_studied > 20 %}
+        <div class="tip-card">
+            <div class="tip-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <h3>表现出色</h3>
+            <p>你的正确率达到 {{ overall_stats.accuracy }}%，可以尝试更高难度的题目。</p>
+        </div>
+        {% endif %}
+
+        {% if review_stats.streak >= 3 %}
+        <div class="tip-card">
+            <div class="tip-icon">
+                <i class="fas fa-fire"></i>
+            </div>
+            <h3>连续学习 {{ review_stats.streak }} 天</h3>
+            <p>太棒了！坚持每天学习是成功的关键，继续保持！</p>
+        </div>
+        {% elif review_stats.streak == 0 %}
+        <div class="tip-card">
+            <div class="tip-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <h3>开始学习之旅</h3>
+            <p>每天坚持学习一点，积少成多。今天就开始吧！</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

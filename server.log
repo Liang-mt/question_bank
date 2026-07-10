@@ -1,0 +1,480 @@
+[DEBUG] 清理完成，共清理 0 个文件
+==================================================
+题库生成软件启动中...
+==================================================
+访问地址: http://localhost:5000
+上传目录: C:\Users\mc\Desktop\practice_code3\question_bank\uploads
+==================================================
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.10.10:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 200-307-778
+127.0.0.1 - - [07/Jul/2026 14:57:20] "GET /practice/7/question/135 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:21] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:21] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:21] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:21] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:24] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:25] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:25] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:34] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:34] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:34] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:40] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 14:57:40] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:41] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:41] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:41] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:41] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:44] "GET /exam/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:45] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:45] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:57] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 14:57:57] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:57] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:58] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:57:58] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:57:58] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:58:27] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 14:58:27] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 14:58:27] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:03:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:03:54] "GET /static/css/fontawesome.css HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:01] "GET /static/css/fontawesome.css HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:06] "GET /static/webfonts/fa-solid-900.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:06] "GET /static/webfonts/fa-solid-900.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:06] "GET /static/webfonts/fa-regular-400.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:06] "GET /static/webfonts/fa-brands-400.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:23] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:04:23] "GET /static/css/fontawesome.css HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:23] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:04:31] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:31] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:04:31] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:04:31] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:04:36] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:04:37] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:37] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:04:37] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:04:37] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:04:37] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:04:37] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:06:31] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:06:31] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:06:31] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:06:31] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:06:31] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:06:31] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:06:41] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:06:41] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:06:41] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:06:41] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:06:42] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:06:42] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:08:49] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:08:49] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:08:50] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:08:50] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:08:50] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:08:50] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:09:59] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:09:59] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:09:59] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:10:00] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:10:00] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:10:00] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:10:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:10:05] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:10:05] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:10:05] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:10:11] "GET /question_set/1 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:10:11] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:10:11] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:10:11] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:10:17] "GET /export/1/markdown HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:03] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:03] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:03] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:15] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:15] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:15] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:15] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:16] "GET /practice/7 HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:12:17] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:17] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:17] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:17] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:17] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:17] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:19] "POST /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:42] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:42] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:42] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:44] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:44] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:44] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:45] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:45] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:12:46] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:46] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:46] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:46] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:12:46] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:12:46] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:13:17] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:13:18] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:13:18] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:13:18] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:13:18] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:13:18] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:13:18] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:13:20] "GET /exam/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:13:20] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:13:20] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:13:20] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:13:23] "GET /practice/7 HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:13:23] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:13:23] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:13:24] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:13:24] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:13:24] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:13:24] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+ * Detected change in 'C:\\Users\\mc\\Desktop\\practice_code3\\question_bank\\app.py', reloading
+[DEBUG] 清理完成，共清理 0 个文件
+==================================================
+题库生成软件启动中...
+==================================================
+访问地址: http://localhost:5000
+上传目录: C:\Users\mc\Desktop\practice_code3\question_bank\uploads
+==================================================
+[DEBUG] 开始导出: set_id=1, format=markdown
+[DEBUG] 获取到 10 道题目，标题: 潞安化工集团企业文化及相关情况
+[DEBUG] 生成Markdown...
+[DEBUG] Markdown生成完成，长度: 1600
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 200-307-778
+127.0.0.1 - - [07/Jul/2026 15:17:03] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:17:03] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:04] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:04] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:04] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:17:04] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:17:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:17:06] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:06] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:06] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:07] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:17:07] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:07] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:07] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:14] "GET /practice/7?mode=learn HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:17:15] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:17:15] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:15] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:15] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:17:15] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:17:15] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:17:21] "POST /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:17:22] "POST /api/question/122/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:17:22] "POST /api/question/122/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:17:26] "POST /api/question/123/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:17:26] "POST /api/question/123/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:17:28] "POST /api/question/124/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:17:28] "POST /api/question/124/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:17:30] "POST /api/question/125/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:17:30] "POST /api/question/125/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:17:32] "POST /api/question/126/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:17:32] "POST /api/question/126/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:18:07] "GET /practice/7/question/127 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:07] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:07] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:07] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:07] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:07] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:10] "POST /api/question/121/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:18:10] "POST /api/question/121/progress HTTP/1.1" 500 -
+127.0.0.1 - - [07/Jul/2026 15:18:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:15] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:15] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:15] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:17] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:17] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:17] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:17] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:19] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:18:19] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:19] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:19] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:19] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:20] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:20] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:34] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:34] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:36] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:36] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:37] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:37] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:38] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:38] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:38] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:41] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:41] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:41] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:41] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:43] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:43] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:43] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:43] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:46] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:18:46] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:46] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:46] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:46] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:18:46] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:18:47] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:19:09] "POST /exam/7/submit HTTP/1.1" 200 -
+ * Detected change in 'C:\\Users\\mc\\Desktop\\practice_code3\\question_bank\\app.py', reloading
+[DEBUG] 清理完成，共清理 0 个文件
+==================================================
+题库生成软件启动中...
+==================================================
+访问地址: http://localhost:5000
+上传目录: C:\Users\mc\Desktop\practice_code3\question_bank\uploads
+==================================================
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 200-307-778
+127.0.0.1 - - [07/Jul/2026 15:21:27] "GET /practice/7/question/156 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:21:27] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:28] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:28] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:28] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:21:28] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:21:38] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:21:38] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:38] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:38] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:40] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:21:40] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:40] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:41] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:44] "GET /exam/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:21:44] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:44] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:44] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:21:52] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:27:21] "GET /exam/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:27:21] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:21] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:21] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:27:23] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:23] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:23] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:25] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:27:25] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:25] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:25] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:32] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:27:33] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:27:33] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:33] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:33] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:33] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:27:33] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:27:49] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:27:59] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:27:59] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:59] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:27:59] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:00] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:00] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:04] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:04] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:05] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:05] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:26] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:26] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:27] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:27] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:28] "GET /practice/7 HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:28:28] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:29] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:29] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:29] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:29] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:29] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:32] "POST /api/question_set/7/reset HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:36] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:36] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:37] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:39] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:39] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:40] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:40] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:41] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:28:41] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:41] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:42] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:42] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:28:42] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:28:42] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:33:40] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:33:40] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:33:40] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:33:40] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:33:41] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:33:41] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:40:42] "GET /practice/7/question/145 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:40:42] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:40:42] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:40:43] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:40:43] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:40:43] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:05] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:07] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:07] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:09] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:09] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:09] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:09] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:19] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:19] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:19] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:20] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:21] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:21] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:21] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:21] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:24] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 15:41:24] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:24] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:24] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:24] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:24] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:24] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:33] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:41] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:41] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:41] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:41] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:43] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:43] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:44] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:44] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:52] "GET /exam/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:41:53] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:53] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:53] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 15:41:56] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 15:53:42] "POST /exam/1/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:06:39] "GET /exam/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:06:39] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:39] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:39] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:06:42] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:42] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:42] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:44] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:06:44] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:44] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:44] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:51] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 16:06:51] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:06:51] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:51] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:51] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:06:51] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:06:52] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:07:10] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:07:25] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:07:25] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:07:25] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:07:25] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:07:27] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 16:07:27] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:07:27] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:07:28] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:07:28] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:07:28] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:07:28] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:07:41] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:11:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:11:43] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:11:43] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:11:43] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:11:43] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jul/2026 16:11:45] "GET /question_set/7 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:11:46] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:11:46] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:11:46] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:12:15] "GET /practice/7?mode=quick HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 16:12:15] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:12:15] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:12:16] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:12:16] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:12:16] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:12:16] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:12:40] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:17:48] "GET /practice/7/question/156 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:17:48] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:17:48] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:17:48] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:17:49] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:17:49] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:18:06] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:18:08] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:18:09] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:18:09] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:22:52] "GET /practice/7/question/156 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:22:52] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:22:53] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:22:53] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:22:53] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:22:53] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:23:24] "POST /exam/7/submit HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:23:53] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:23:53] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:23:53] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:23:53] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:24:03] "GET /stats HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:24:03] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:24:03] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:24:03] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:24:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:24:09] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:24:09] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:24:09] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:25:21] "GET /practice/7 HTTP/1.1" 302 -
+127.0.0.1 - - [07/Jul/2026 16:25:21] "GET /practice/7/question/121 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:25:21] "GET /static/css/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:25:22] "GET /static/css/fontawesome.css HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:25:22] "GET /static/js/main.js HTTP/1.1" 304 -
+127.0.0.1 - - [07/Jul/2026 16:25:22] "GET /api/question_set/7/questions HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:25:22] "GET /api/question_set/7/progress HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 16:25:26] "POST /practice/7/question/121 HTTP/1.1" 200 -
+ * Detected change in 'C:\\Users\\mc\\Desktop\\practice_code3\\question_bank\\app.py', reloading
+[DEBUG] 清理完成，共清理 0 个文件
+==================================================
+题库生成软件启动中...
+==================================================
+访问地址: http://localhost:5000
+上传目录: C:\Users\mc\Desktop\practice_code3\question_bank\uploads
+==================================================
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 200-307-778
+127.0.0.1 - - [07/Jul/2026 16:35:22] "GET / HTTP/1.1" 200 -

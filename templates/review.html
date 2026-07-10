@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}复习 - 智能题库{% endblock %}
+
+{% block content %}
+<div class="practice-container">
+    <!-- 进度条 -->
+    <div class="practice-progress">
+        <div class="progress-info">
+            <span>复习进度: 第 {{ current }} / {{ total }} 题</span>
+            <span><i class="fas fa-brain"></i> 间隔重复模式</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ (current / total * 100)|round }}%"></div>
+        </div>
+    </div>
+
+    <!-- 题目卡片 -->
+    <div class="practice-card" id="practiceCard">
+        <div class="card-header">
+            <span class="question-type badge-{{ question.question_type }}">
+                {% if question.question_type == 'choice' %}
+                    <i class="fas fa-list-ul"></i> 选择题
+                {% elif question.question_type == 'fill' %}
+                    <i class="fas fa-edit"></i> 填空题
+                {% elif question.question_type == 'judge' %}
+                    <i class="fas fa-balance-scale"></i> 判断题
+                {% elif question.question_type == 'short_answer' %}
+                    <i class="fas fa-align-left"></i> 简答题
+                {% endif %}
+            </span>
+            <span class="difficulty-stars">
+                {% for i in range(5) %}
+                    {% if i < question.difficulty %}
+                        <i class="fas fa-star"></i>
+                    {% else %}
+                        <i class="far fa-star"></i>
+                    {% endif %}
+                {% endfor %}
+            </span>
+        </div>
+
+        <div class="question-text">
+            {{ question.question_text }}
+        </div>
+
+        <!-- 答题区域 -->
+        <form id="answerForm" onsubmit="submitAnswer(event)">
+            <input type="hidden" name="question_id" value="{{ question.id }}">
+
+            {% if question.question_type == 'choice' %}
+            <div class="answer-options">
+                {% for opt in question.options %}
+                <label class="answer-option" data-value="{{ ['A', 'B', 'C', 'D'][loop.index0] }}">
+                    <input type="radio" name="answer" value="{{ ['A', 'B', 'C', 'D'][loop.index0] }}">
+                    <span class="option-letter">{{ ['A', 'B', 'C', 'D'][loop.index0] }}</span>
+                    <span class="option-text">{{ opt }}</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            {% elif question.question_type == 'judge' %}
+            <div class="answer-options judge-options">
+                <label class="answer-option" data-value="正确">
+                    <input type="radio" name="answer" value="正确">
+                    <i class="fas fa-check"></i>
+                    <span>正确</span>
+                </label>
+                <label class="answer-option" data-value="错误">
+                    <input type="radio" name="answer" value="错误">
+                    <i class="fas fa-times"></i>
+                    <span>错误</span>
+                </label>
+            </div>
+
+            {% elif question.question_type == 'fill' %}
+            <div class="answer-input">
+                <input type="text" name="answer" placeholder="请输入答案" class="form-control" autocomplete="off">
+            </div>
+
+            {% elif question.question_type == 'short_answer' %}
+            <div class="answer-input">
+                <textarea name="answer" placeholder="请输入你的答案" class="form-control" rows="4"></textarea>
+            </div>
+            {% endif %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                    <i class="fas fa-check"></i> 提交答案
+                </button>
+            </div>
+        </form>
+
+        <!-- 结果反馈 -->
+        <div class="result-feedback" id="resultFeedback" style="display: none;">
+            <div class="result-icon" id="resultIcon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 id="resultTitle">回答正确！</h3>
+            <div class="result-answer">
+                <strong>正确答案：</strong>
+                <span id="correctAnswer"></span>
+            </div>
+            <div class="result-explanation" id="resultExplanation">
+                <i class="fas fa-lightbulb"></i>
+                <span></span>
+            </div>
+
+            <!-- 复习质量评分 -->
+            <div class="quality-rating">
+                <h4>你对这道题的掌握程度：</h4>
+                <div class="quality-buttons">
+                    <button class="quality-btn quality-1" onclick="rateQuality(1)" title="完全不记得">
+                        <i class="fas fa-times-circle"></i>
+                        <span>不记得</span>
+                    </button>
+                    <button class="quality-btn quality-2" onclick="rateQuality(2)" title="错误但有印象">
+                        <i class="fas fa-frown"></i>
+                        <span>有印象</span>
+                    </button>
+                    <button class="quality-btn quality-3" onclick="rateQuality(3)" title="正确但费力">
+                        <i class="fas fa-meh"></i>
+                        <span>费力</span>
+                    </button>
+                    <button class="quality-btn quality-4" onclick="rateQuality(4)" title="正确略有犹豫">
+                        <i class="fas fa-smile"></i>
+                        <span>还行</span>
+                    </button>
+                    <button class="quality-btn quality-5" onclick="rateQuality(5)" title="完美回忆">
+                        <i class="fas fa-grin-stars"></i>
+                        <span>完美</span>
+                    </button>
+                </div>
+                <p class="quality-hint">评分将影响下次复习时间</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 完成弹窗 -->
+<div class="modal" id="completionModal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-check-double"></i> 复习完成！</h2>
+        </div>
+        <div class="modal-body">
+            <p>本轮复习已完成，继续保持！</p>
+        </div>
+        <div class="modal-footer">
+            <a href="{{ url_for('index') }}" class="btn btn-outline">
+                <i class="fas fa-home"></i> 返回首页
+            </a>
+            <a href="{{ url_for('review') }}" class="btn btn-primary">
+                <i class="fas fa-redo"></i> 继续复习
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let nextUrl = '';
+let currentQuestionId = {{ question.id }};
+
+// 选项点击效果
+document.querySelectorAll('.answer-option').forEach(option => {
+    option.addEventListener('click', function() {
+        document.querySelectorAll('.answer-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+        this.querySelector('input').checked = true;
+    });
+});
+
+function submitAnswer(e) {
+    e.preventDefault();
+
+    const form = document.getElementById('answerForm');
+    const formData = new FormData(form);
+    const answer = formData.get('answer');
+
+    if (!answer) {
+        alert('请先作答！');
+        return;
+    }
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 检查中...';
+
+    // 先显示答案，让用户评分
+    fetch(window.location.href, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({
+            'answer': answer,
+            'quality': 3  // 临时评分，后面会更新
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        showResult(data);
+    })
+    .catch(err => {
+        alert('提交失败: ' + err.message);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-check"></i> 提交答案';
+    });
+}
+
+function showResult(data) {
+    const form = document.getElementById('answerForm');
+    const feedback = document.getElementById('resultFeedback');
+    const resultIcon = document.getElementById('resultIcon');
+    const resultTitle = document.getElementById('resultTitle');
+    const correctAnswer = document.getElementById('correctAnswer');
+    const explanation = document.getElementById('resultExplanation');
+
+    form.style.display = 'none';
+    feedback.style.display = 'block';
+
+    if (data.correct) {
+        resultIcon.className = 'result-icon correct';
+        resultIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+        resultTitle.textContent = '回答正确！';
+        resultTitle.style.color = '#4caf50';
+    } else {
+        resultIcon.className = 'result-icon incorrect';
+        resultIcon.innerHTML = '<i class="fas fa-times-circle"></i>';
+        resultTitle.textContent = '回答错误';
+        resultTitle.style.color = '#f44336';
+    }
+
+    correctAnswer.textContent = data.correct_answer;
+
+    if (data.explanation) {
+        explanation.style.display = 'flex';
+        explanation.querySelector('span').textContent = data.explanation;
+    } else {
+        explanation.style.display = 'none';
+    }
+
+    if (data.completed) {
+        document.getElementById('completionModal').style.display = 'flex';
+    } else if (data.next_url) {
+        nextUrl = data.next_url;
+    }
+}
+
+function rateQuality(quality) {
+    // 更新间隔重复参数
+    fetch('/api/check_answer', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            question_id: currentQuestionId,
+            answer: '',
+            quality: quality
+        })
+    })
+    .then(() => {
+        if (nextUrl) {
+            window.location.href = nextUrl;
+        } else {
+            document.getElementById('completionModal').style.display = 'flex';
+        }
+    });
+}
+
+// 键盘快捷键
+document.addEventListener('keydown', function(e) {
+    // 1-5 评分
+    if (['1', '2', '3', '4', '5'].includes(e.key)) {
+        const feedback = document.getElementById('resultFeedback');
+        if (feedback.style.display !== 'none') {
+            rateQuality(parseInt(e.key));
+        }
+    }
+
+    // A/B/C/D 选择选项
+    if (['a', 'b', 'c', 'd'].includes(e.key.toLowerCase())) {
+        const option = document.querySelector(`.answer-option[data-value="${e.key.toUpperCase()}"]`);
+        if (option) {
+            option.click();
+        }
+    }
+
+    // Enter 提交
+    if (e.key === 'Enter' && !e.shiftKey) {
+        const form = document.getElementById('answerForm');
+        if (form.style.display !== 'none') {
+            form.dispatchEvent(new Event('submit'));
+        }
+    }
+});
+</script>
+{% endblock %}

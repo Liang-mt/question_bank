@@ -1,0 +1,968 @@
+{% extends "base.html" %}
+
+{% block title %}上传文件 - 智能题库生成{% endblock %}
+
+{% block extra_css %}
+<style>
+    .upload-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .upload-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .upload-header h2 {
+        font-size: 28px;
+        color: var(--gray-800);
+        margin-bottom: 10px;
+    }
+    .upload-header p {
+        color: var(--gray-500);
+    }
+    /* 拖拽上传区域 */
+    .upload-area {
+        border: 2px dashed var(--gray-300);
+        border-radius: var(--radius);
+        padding: 40px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+        margin-bottom: 20px;
+    }
+    .upload-area:hover,
+    .upload-area.dragover {
+        border-color: var(--primary);
+        background: rgba(102, 126, 234, 0.05);
+    }
+    .upload-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+    .upload-text {
+        font-size: 16px;
+        color: var(--gray-600);
+    }
+    .upload-text span {
+        color: var(--primary);
+        font-weight: 500;
+    }
+    .file-input {
+        display: none;
+    }
+    /* 文件列表 */
+    .file-list {
+        background: white;
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 20px;
+        display: none;
+    }
+    .file-list.show {
+        display: block;
+    }
+    .file-list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .file-list-header h4 {
+        margin: 0;
+        color: var(--gray-700);
+    }
+    .file-list-stats {
+        font-size: 14px;
+        color: var(--gray-500);
+    }
+    .file-item {
+        display: flex;
+        align-items: center;
+        padding: 10px 15px;
+        background: var(--gray-100);
+        border-radius: var(--radius-sm);
+        margin-bottom: 8px;
+    }
+    .file-item:last-child {
+        margin-bottom: 0;
+    }
+    .file-icon {
+        font-size: 24px;
+        margin-right: 12px;
+    }
+    .file-info {
+        flex: 1;
+    }
+    .file-name {
+        font-size: 14px;
+        color: var(--gray-700);
+        word-break: break-all;
+    }
+    .file-size {
+        font-size: 12px;
+        color: var(--gray-500);
+    }
+    .file-remove {
+        background: none;
+        border: none;
+        color: var(--gray-400);
+        cursor: pointer;
+        font-size: 18px;
+        padding: 5px;
+    }
+    .file-remove:hover {
+        color: var(--danger);
+    }
+    /* 分析状态 */
+    .analysis-section {
+        background: white;
+        border-radius: var(--radius);
+        padding: 25px;
+        margin-bottom: 20px;
+        display: none;
+    }
+    .analysis-section.show {
+        display: block;
+    }
+    .analysis-loading {
+        text-align: center;
+        padding: 30px;
+    }
+    .analysis-loading .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid var(--gray-200);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 15px;
+    }
+    .analysis-loading p {
+        color: var(--gray-600);
+    }
+    /* 分析结果 */
+    .analysis-result {
+        display: none;
+    }
+    .analysis-result.show {
+        display: block;
+    }
+    .content-type-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 15px;
+    }
+    .content-type-badge.exam {
+        background: rgba(255, 193, 7, 0.1);
+        color: #856404;
+        border: 1px solid rgba(255, 193, 7, 0.3);
+    }
+    .content-type-badge.knowledge {
+        background: rgba(23, 162, 184, 0.1);
+        color: #0c5460;
+        border: 1px solid rgba(23, 162, 184, 0.3);
+    }
+    .analysis-summary {
+        padding: 15px;
+        background: var(--gray-100);
+        border-radius: var(--radius-sm);
+        margin-bottom: 20px;
+        color: var(--gray-700);
+        font-size: 14px;
+    }
+    /* 题型配置表格 */
+    .config-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    .config-table th,
+    .config-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--gray-200);
+    }
+    .config-table th {
+        background: var(--gray-100);
+        font-weight: 500;
+        color: var(--gray-700);
+    }
+    .config-table tr:last-child td {
+        border-bottom: none;
+    }
+    .config-table .total-row {
+        font-weight: 600;
+        background: rgba(102, 126, 234, 0.05);
+    }
+    .type-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+    .type-badge.choice { background: rgba(102, 126, 234, 0.1); color: #667eea; }
+    .type-badge.multi_choice { background: rgba(118, 75, 162, 0.1); color: #764ba2; }
+    .type-badge.judge { background: rgba(40, 167, 69, 0.1); color: #28a745; }
+    .type-badge.fill { background: rgba(255, 193, 7, 0.1); color: #856404; }
+    .type-badge.short_answer { background: rgba(23, 162, 184, 0.1); color: #0c5460; }
+    .type-count {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .type-count button {
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--gray-300);
+        background: white;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+    .type-count button:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+    .type-count span {
+        min-width: 30px;
+        text-align: center;
+        font-weight: 500;
+    }
+    /* 配置模式切换 */
+    .config-mode-section {
+        background: white;
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 20px;
+        display: none;
+    }
+    .config-mode-section.show {
+        display: block;
+    }
+    .mode-tabs {
+        display: flex;
+        border-bottom: 2px solid var(--gray-200);
+        margin-bottom: 20px;
+    }
+    .mode-tab {
+        flex: 1;
+        padding: 12px;
+        text-align: center;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition: all 0.2s;
+        font-weight: 500;
+        color: var(--gray-500);
+    }
+    .mode-tab:hover {
+        color: var(--primary);
+    }
+    .mode-tab.active {
+        color: var(--primary);
+        border-bottom-color: var(--primary);
+    }
+    .mode-content {
+        display: none;
+    }
+    .mode-content.active {
+        display: block;
+    }
+    /* 通用设置 */
+    .common-settings {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: var(--gray-100);
+        border-radius: var(--radius-sm);
+    }
+    .common-settings h4 {
+        margin: 0 0 15px 0;
+        color: var(--gray-700);
+        font-size: 14px;
+    }
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group:last-child {
+        margin-bottom: 0;
+    }
+    .form-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--gray-700);
+        margin-bottom: 8px;
+    }
+    .form-group input[type="text"] {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    .form-group input:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+    .form-group small {
+        display: block;
+        margin-top: 5px;
+        color: var(--gray-500);
+        font-size: 12px;
+    }
+    /* 难度选择器 */
+    .difficulty-selector {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .difficulty-option {
+        position: relative;
+    }
+    .difficulty-option input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+    .difficulty-option label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 15px;
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .difficulty-option label:hover {
+        border-color: var(--primary);
+    }
+    .difficulty-option input:checked + label {
+        border-color: var(--primary);
+        background: rgba(102, 126, 234, 0.1);
+        color: var(--primary);
+        font-weight: 500;
+    }
+    /* 手动模式题型选择 */
+    .question-types {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .question-type-checkbox {
+        position: relative;
+    }
+    .question-type-checkbox input {
+        position: absolute;
+        opacity: 0;
+    }
+    .question-type-checkbox label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 15px;
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .question-type-checkbox label:hover {
+        border-color: var(--primary);
+    }
+    .question-type-checkbox input:checked + label {
+        border-color: var(--primary);
+        background: rgba(102, 126, 234, 0.1);
+    }
+    .question-type-checkbox input:checked + label .check-icon {
+        color: var(--primary);
+    }
+    .question-type-checkbox .type-info {
+        flex: 1;
+    }
+    .question-type-checkbox .type-name {
+        font-weight: 500;
+        color: var(--gray-700);
+    }
+    .question-type-checkbox .type-desc {
+        font-size: 12px;
+        color: var(--gray-500);
+    }
+    /* 提交按钮 */
+    .submit-section {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid var(--gray-200);
+    }
+    .btn-generate {
+        padding: 15px 50px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    .btn-generate:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    /* 加载遮罩 */
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+    .loading-overlay.show {
+        display: flex;
+    }
+    .loading-content {
+        text-align: center;
+    }
+    .loading-content .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid var(--gray-200);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+    }
+    .loading-content h3 {
+        margin-bottom: 10px;
+        color: var(--gray-700);
+    }
+    .loading-content p {
+        color: var(--gray-500);
+    }
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+    <div class="upload-header">
+        <h2>上传文件生成题库</h2>
+        <p>支持 Word、PDF、TXT、Markdown 格式，可同时上传多个文件</p>
+    </div>
+
+    <!-- 上传区域 -->
+    <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">📁</div>
+        <p class="upload-text">拖拽文件到此处，或 <span>点击选择文件</span></p>
+        <p style="font-size: 12px; color: var(--gray-400); margin-top: 10px;">
+            支持格式：.docx, .pdf, .txt, .md | 单个文件最大 50MB
+        </p>
+        <input type="file" class="file-input" id="fileInput" multiple
+               accept=".docx,.pdf,.txt,.md">
+    </div>
+
+    <!-- 文件列表 -->
+    <div class="file-list" id="fileList">
+        <div class="file-list-header">
+            <h4>已选择的文件</h4>
+            <span class="file-list-stats" id="fileStats">0 个文件</span>
+        </div>
+        <div id="fileListContent"></div>
+    </div>
+
+    <!-- 内容分析区域 -->
+    <div class="analysis-section" id="analysisSection">
+        <div class="analysis-loading" id="analysisLoading">
+            <div class="spinner"></div>
+            <p>正在分析文件内容...</p>
+            <p style="font-size: 12px; color: var(--gray-400);">AI将自动识别文档类型并推荐配置</p>
+        </div>
+        <div class="analysis-result" id="analysisResult">
+            <div id="contentTypeBadge"></div>
+            <div class="analysis-summary" id="analysisSummary"></div>
+        </div>
+    </div>
+
+    <!-- 配置模式选择 -->
+    <div class="config-mode-section" id="configModeSection">
+        <div class="mode-tabs">
+            <div class="mode-tab active" data-mode="auto" onclick="switchMode('auto')">
+                智能配置
+            </div>
+            <div class="mode-tab" data-mode="manual" onclick="switchMode('manual')">
+                手动设置
+            </div>
+        </div>
+
+        <!-- 通用设置 -->
+        <div class="common-settings">
+            <h4>基本设置</h4>
+            <div class="form-group">
+                <label for="title">题库名称</label>
+                <input type="text" id="title" name="title" placeholder="留空则自动生成">
+                <small>给题库起一个有意义的名字</small>
+            </div>
+            <div class="form-group">
+                <label>难度等级</label>
+                <div class="difficulty-selector">
+                    <div class="difficulty-option">
+                        <input type="radio" name="difficulty" value="1" id="diff1">
+                        <label for="diff1">简单</label>
+                    </div>
+                    <div class="difficulty-option">
+                        <input type="radio" name="difficulty" value="2" id="diff2">
+                        <label for="diff2">较易</label>
+                    </div>
+                    <div class="difficulty-option">
+                        <input type="radio" name="difficulty" value="3" id="diff3" checked>
+                        <label for="diff3">中等</label>
+                    </div>
+                    <div class="difficulty-option">
+                        <input type="radio" name="difficulty" value="4" id="diff4">
+                        <label for="diff4">较难</label>
+                    </div>
+                    <div class="difficulty-option">
+                        <input type="radio" name="difficulty" value="5" id="diff5">
+                        <label for="diff5">困难</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 智能配置内容 -->
+        <div class="mode-content active" id="autoModeContent">
+            <div id="configTable"></div>
+        </div>
+
+        <!-- 手动配置内容 -->
+        <div class="mode-content" id="manualModeContent">
+            <div class="form-group">
+                <label for="num_questions">题目数量</label>
+                <input type="number" id="num_questions" name="num_questions"
+                       value="20" min="5" max="100">
+                <small>范围：5-100 道题</small>
+            </div>
+            <div class="form-group">
+                <label>题型选择</label>
+                <div class="question-types">
+                    <div class="question-type-checkbox">
+                        <input type="checkbox" name="question_types" value="choice" id="type_choice" checked>
+                        <label for="type_choice">
+                            <span class="check-icon">☑️</span>
+                            <div class="type-info">
+                                <div class="type-name">选择题</div>
+                                <div class="type-desc">四选一</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="question-type-checkbox">
+                        <input type="checkbox" name="question_types" value="fill" id="type_fill" checked>
+                        <label for="type_fill">
+                            <span class="check-icon">☑️</span>
+                            <div class="type-info">
+                                <div class="type-name">填空题</div>
+                                <div class="type-desc">填写答案</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="question-type-checkbox">
+                        <input type="checkbox" name="question_types" value="judge" id="type_judge" checked>
+                        <label for="type_judge">
+                            <span class="check-icon">☑️</span>
+                            <div class="type-info">
+                                <div class="type-name">判断题</div>
+                                <div class="type-desc">正确/错误</div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="question-type-checkbox">
+                        <input type="checkbox" name="question_types" value="short_answer" id="type_short_answer" checked>
+                        <label for="type_short_answer">
+                            <span class="check-icon">☑️</span>
+                            <div class="type-info">
+                                <div class="type-name">简答题</div>
+                                <div class="type-desc">开放性问题</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提交按钮 -->
+        <div class="submit-section">
+            <button type="button" class="btn btn-primary btn-generate" id="submitBtn" onclick="generateQuestions()">
+                开始生成题库
+            </button>
+        </div>
+    </div>
+
+    <!-- 隐藏字段 -->
+    <input type="hidden" id="autoConfig" name="auto_config" value="">
+</div>
+
+<!-- 加载遮罩 -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+        <div class="spinner"></div>
+        <h3>正在生成题库</h3>
+        <p>AI正在分析内容并生成题目，请稍候...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const fileListContent = document.getElementById('fileListContent');
+    const fileStats = document.getElementById('fileStats');
+    const analysisSection = document.getElementById('analysisSection');
+    const analysisLoading = document.getElementById('analysisLoading');
+    const analysisResult = document.getElementById('analysisResult');
+    const configModeSection = document.getElementById('configModeSection');
+    const configTable = document.getElementById('configTable');
+
+    let selectedFiles = [];
+    let analysisData = null;
+    let currentMode = 'auto';
+
+    // 点击上传区域触发文件选择
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    // 拖拽事件
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        handleFiles(files);
+    });
+
+    // 文件选择变化
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+    });
+
+    // 处理文件
+    function handleFiles(files) {
+        for (let file of files) {
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (['docx', 'pdf', 'txt', 'md'].includes(ext)) {
+                // 检查是否已存在
+                if (!selectedFiles.some(f => f.name === file.name && f.size === file.size)) {
+                    selectedFiles.push(file);
+                }
+            }
+        }
+        updateFileList();
+        if (selectedFiles.length > 0) {
+            analyzeFiles();
+        }
+    }
+
+    // 更新文件列表
+    function updateFileList() {
+        if (selectedFiles.length === 0) {
+            fileList.classList.remove('show');
+            analysisSection.classList.remove('show');
+            configModeSection.classList.remove('show');
+            return;
+        }
+
+        fileList.classList.add('show');
+        let totalSize = 0;
+        let html = '';
+
+        selectedFiles.forEach((file, index) => {
+            totalSize += file.size;
+            const icon = getFileIcon(file.name);
+            html += `
+                <div class="file-item">
+                    <span class="file-icon">${icon}</span>
+                    <div class="file-info">
+                        <div class="file-name">${file.name}</div>
+                        <div class="file-size">${formatFileSize(file.size)}</div>
+                    </div>
+                    <button class="file-remove" onclick="removeFile(${index})">×</button>
+                </div>
+            `;
+        });
+
+        fileListContent.innerHTML = html;
+        fileStats.textContent = `${selectedFiles.length} 个文件，共 ${formatFileSize(totalSize)}`;
+    }
+
+    // 获取文件图标
+    function getFileIcon(filename) {
+        const ext = filename.split('.').pop().toLowerCase();
+        const icons = {
+            'docx': '📄',
+            'pdf': '📕',
+            'txt': '📝',
+            'md': '📋'
+        };
+        return icons[ext] || '📁';
+    }
+
+    // 格式化文件大小
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // 移除文件
+    function removeFile(index) {
+        selectedFiles.splice(index, 1);
+        updateFileList();
+        if (selectedFiles.length > 0) {
+            analyzeFiles();
+        }
+    }
+
+    // 分析文件
+    async function analyzeFiles() {
+        analysisSection.classList.add('show');
+        analysisLoading.style.display = 'block';
+        analysisResult.classList.remove('show');
+        configModeSection.classList.remove('show');
+
+        const formData = new FormData();
+        selectedFiles.forEach(file => formData.append('files', file));
+
+        try {
+            const response = await fetch('/api/analyze', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error('分析失败');
+            }
+
+            analysisData = await response.json();
+            showAnalysisResult();
+
+        } catch (error) {
+            console.error('分析错误:', error);
+            // 分析失败时显示手动模式
+            switchMode('manual');
+            configModeSection.classList.add('show');
+        }
+    }
+
+    // 显示分析结果
+    function showAnalysisResult() {
+        analysisLoading.style.display = 'none';
+        analysisResult.classList.add('show');
+        configModeSection.classList.add('show');
+
+        // 内容类型
+        const isExam = analysisData.content_type === 'exam';
+        document.getElementById('contentTypeBadge').innerHTML = `
+            <span class="content-type-badge ${analysisData.content_type}">
+                ${isExam ? '📄 检测到试卷结构' : '📚 知识点文档'}
+            </span>
+        `;
+
+        // 摘要
+        document.getElementById('analysisSummary').textContent = analysisData.summary;
+
+        // 显示智能配置表格
+        const config = analysisData.suggested_config;
+        showConfigTable(config);
+
+        // 更新隐藏字段
+        document.getElementById('autoConfig').value = JSON.stringify(config);
+    }
+
+    // 显示配置表格
+    function showConfigTable(config) {
+        const types = [
+            { key: 'choice', name: '选择题', icon: '☑️' },
+            { key: 'multi_choice', name: '多选题', icon: '☑️☑️' },
+            { key: 'judge', name: '判断题', icon: '✅❌' },
+            { key: 'fill', name: '填空题', icon: '___' },
+            { key: 'short_answer', name: '简答题', icon: '❓' }
+        ];
+
+        let html = `
+            <table class="config-table">
+                <thead>
+                    <tr>
+                        <th>题型</th>
+                        <th>数量</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        let total = 0;
+        types.forEach(type => {
+            const count = config[type.key] || 0;
+            if (count > 0) {
+                total += count;
+                html += `
+                    <tr>
+                        <td>
+                            <span class="type-badge ${type.key}">${type.icon} ${type.name}</span>
+                        </td>
+                        <td>
+                            <div class="type-count">
+                                <button onclick="adjustCount('${type.key}', -1)">-</button>
+                                <span id="count_${type.key}">${count}</span>
+                                <button onclick="adjustCount('${type.key}', 1)">+</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+        });
+
+        html += `
+                    <tr class="total-row">
+                        <td>总计</td>
+                        <td><span id="total_count">${total}</span> 道</td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+
+        configTable.innerHTML = html;
+
+        // 更新手动模式的数量
+        document.getElementById('num_questions').value = total;
+    }
+
+    // 调整题目数量
+    function adjustCount(type, delta) {
+        const span = document.getElementById(`count_${type}`);
+        let count = parseInt(span.textContent) + delta;
+        if (count < 0) count = 0;
+        if (count > 100) count = 100;
+        span.textContent = count;
+
+        // 更新总数
+        let total = 0;
+        document.querySelectorAll('[id^="count_"]').forEach(el => {
+            total += parseInt(el.textContent);
+        });
+        document.getElementById('total_count').textContent = total;
+        document.getElementById('num_questions').value = total;
+
+        // 更新隐藏字段
+        updateAutoConfig();
+    }
+
+    // 更新自动配置
+    function updateAutoConfig() {
+        const config = {};
+        document.querySelectorAll('[id^="count_"]').forEach(el => {
+            const type = el.id.replace('count_', '');
+            config[type] = parseInt(el.textContent);
+        });
+        config.total = parseInt(document.getElementById('total_count').textContent);
+        document.getElementById('autoConfig').value = JSON.stringify(config);
+    }
+
+    // 切换模式
+    function switchMode(mode) {
+        currentMode = mode;
+
+        // 更新标签页样式
+        document.querySelectorAll('.mode-tab').forEach(tab => {
+            tab.classList.toggle('active', tab.dataset.mode === mode);
+        });
+
+        // 切换内容
+        document.getElementById('autoModeContent').classList.toggle('active', mode === 'auto');
+        document.getElementById('manualModeContent').classList.toggle('active', mode === 'manual');
+    }
+
+    // 生成题目
+    function generateQuestions() {
+        if (selectedFiles.length === 0) {
+            alert('请先选择文件');
+            return;
+        }
+
+        // 显示加载
+        document.getElementById('loadingOverlay').classList.add('show');
+
+        // 准备表单数据
+        const formData = new FormData();
+        selectedFiles.forEach(file => formData.append('files', file));
+
+        // 添加基本设置
+        formData.append('title', document.getElementById('title').value);
+        formData.append('difficulty', document.querySelector('input[name="difficulty"]:checked').value);
+
+        if (currentMode === 'auto') {
+            // 智能模式：使用自动配置
+            updateAutoConfig();
+            formData.append('auto_config', document.getElementById('autoConfig').value);
+            formData.append('num_questions', document.getElementById('total_count').textContent);
+
+            // 添加题型（根据配置）
+            const config = JSON.parse(document.getElementById('autoConfig').value);
+            Object.keys(config).forEach(key => {
+                if (key !== 'total' && config[key] > 0) {
+                    formData.append('question_types', key);
+                }
+            });
+        } else {
+            // 手动模式
+            formData.append('num_questions', document.getElementById('num_questions').value);
+            document.querySelectorAll('input[name="question_types"]:checked').forEach(cb => {
+                formData.append('question_types', cb.value);
+            });
+        }
+
+        // 提交
+        fetch('/upload', {
+            method: 'POST',
+            body: formData
+        }).then(response => {
+            if (response.redirected) {
+                window.location.href = response.url;
+            } else {
+                return response.text();
+            }
+        }).then(html => {
+            if (html) {
+                document.getElementById('loadingOverlay').classList.remove('show');
+                document.open();
+                document.write(html);
+                document.close();
+            }
+        }).catch(error => {
+            document.getElementById('loadingOverlay').classList.remove('show');
+            alert('上传失败: ' + error.message);
+        });
+    }
+</script>
+{% endblock %}
